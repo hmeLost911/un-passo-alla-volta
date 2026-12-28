@@ -1,5 +1,5 @@
 /* Un passo alla volta: a ogni nuova versione del sito cambiare il numero in CACHE */
-const PRE='un-passo-alla-volta-',CACHE=PRE+'v6',BOX=PRE+'condiviso';
+const PRE='un-passo-alla-volta-',CACHE=PRE+'v7',BOX=PRE+'condiviso';
 const FILES=['./','index.html','qrcode.js','firebase-config.js','manifest.webmanifest','icons/ger-192.png','icons/ger-512.png','icons/ger.svg','fonts/atkinson-400.woff2','fonts/atkinson-700.woff2','fonts/bricolage-700.woff2','fonts/bricolage-800.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 /* si cancellano solo le cache di questa app: sullo stesso indirizzo github.io ce ne sono altre */
